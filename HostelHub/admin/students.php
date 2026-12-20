@@ -68,7 +68,7 @@ include __DIR__ . '/../includes/header.php';
                         </td>
                         <td class="small"><?= e($st['course'] ?: 'Not enrolled') ?></td>
                         <td class="small">
-                            <?= $st['allocated_room'] ? '<span class="badge bg-info-subtle text-info-emphasis">Room ' . e($st['allocated_room']) . '</span>' : '<span class="text-muted">None</span>' ?>
+                            <?= $st['allocated_room'] ? '<span class="badge badge-accent">Room ' . e($st['allocated_room']) . '</span>' : '<span class="text-muted">None</span>' ?>
                         </td>
                         <td class="small fw-semibold <?= $fees['pending_fee'] > 0 ? 'text-danger' : 'text-success' ?>">
                             <?= e(formatMoney($fees['pending_fee'])) ?>

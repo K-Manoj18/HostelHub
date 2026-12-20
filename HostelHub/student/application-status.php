@@ -162,7 +162,7 @@ include __DIR__ . '/../includes/header.php';
     <!-- 5. Room Change Requests -->
     <div class="card shadow-xs">
         <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-            <h6 class="fw-bold mb-0"><i class="bi bi-arrow-left-right me-2 text-info-emphasis"></i>Room Change Requests</h6>
+            <h6 class="fw-bold mb-0"><i class="bi bi-arrow-left-right me-2 text-accent"></i>Room Change Requests</h6>
             <a href="<?= e(url('student/room-request.php')) ?>" class="btn btn-sm btn-outline-primary">New Request</a>
         </div>
         <div class="card-body p-0">

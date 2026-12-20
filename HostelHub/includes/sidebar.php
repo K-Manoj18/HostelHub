@@ -41,11 +41,11 @@ if ($role === 'student') {
 ?>
 <aside class="app-sidebar no-print" id="appSidebar">
     <div class="sidebar-brand d-flex align-items-center justify-content-between px-3 py-3 border-bottom sidebar-divider">
-        <a href="<?= e(url('index.php')) ?>" class="d-flex align-items-center gap-2 text-white text-decoration-none fw-bold fs-5">
+        <a href="<?= e(url('index.php')) ?>" class="d-flex align-items-center gap-2 text-dark text-decoration-none fw-bold fs-5">
             <img src="<?= e(url('assets/images/logo.svg')) ?>" alt="HostelHub Logo" width="28" height="28">
             <span>HostelHub</span>
         </a>
-        <button class="btn btn-sm btn-outline-light d-lg-none" type="button" id="sidebarClose" aria-label="Close Sidebar">
+        <button class="btn btn-sm btn-outline-primary d-lg-none" type="button" id="sidebarClose" aria-label="Close Sidebar">
             <i class="bi bi-x-lg"></i>
         </button>
     </div>

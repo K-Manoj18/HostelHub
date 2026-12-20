@@ -16,8 +16,8 @@ $pageTitle = 'Fee Payment (Simulated)';
 include __DIR__ . '/../includes/header.php';
 ?>
 
-<div class="alert alert-info border-0 shadow-xs mb-4">
-    <i class="bi bi-shield-exclamation me-2"></i>
+<div class="alert alert-accent shadow-xs mb-4">
+    <i class="bi bi-shield-exclamation me-2 text-accent"></i>
     <strong>Academic Demonstration Notice:</strong> Payments on HostelHub are simulated for academic demonstration. No real payment gateway or actual financial transaction is involved.
 </div>
 

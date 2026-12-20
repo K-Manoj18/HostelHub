@@ -13,12 +13,12 @@ $isPublicPage = $isPublicPage ?? false;
     </div>
 </div>
 <?php else: ?>
-<footer class="text-light py-4 border-top no-print" style="background-color: #292929; border-color: #454545 !important;">
+<footer class="public-footer py-4 no-print">
     <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2 small">
         <div>
             <strong>HostelHub</strong> &mdash; Centralized College Hostel &amp; Student Services Portal
         </div>
-        <div style="color: #b8b8b2;">
+        <div class="text-muted">
             &copy; <?= date('Y') ?> HostelHub. Built with PHP, PDO, MySQL, Bootstrap 5 &amp; jQuery.
         </div>
     </div>

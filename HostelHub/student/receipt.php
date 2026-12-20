@@ -59,7 +59,7 @@ include __DIR__ . '/../includes/header.php';
             </div>
         </div>
         <div class="text-md-end">
-            <span class="badge bg-info-subtle text-info-emphasis border border-info-subtle mb-1">Simulated Academic Receipt</span>
+            <span class="badge badge-accent mb-1">Simulated Academic Receipt</span>
             <h5 class="fw-bold mb-0"><?= e($receipt['receipt_no']) ?></h5>
             <small class="text-muted"><?= e(date('d M Y, h:i A', strtotime($receipt['payment_date']))) ?></small>
         </div>

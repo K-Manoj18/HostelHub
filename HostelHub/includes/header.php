@@ -31,6 +31,39 @@ $csrfToken = getCsrfToken();
             if (saved !== 'dark' && saved !== 'light') saved = 'light';
             document.documentElement.setAttribute('data-theme', saved);
             document.documentElement.setAttribute('data-bs-theme', saved);
+
+            function syncThemeIcons(theme) {
+                var isDark = theme === 'dark';
+                var btns = document.querySelectorAll('.js-theme-toggle');
+                for (var i = 0; i < btns.length; i++) {
+                    var icon = btns[i].querySelector('i');
+                    if (icon) {
+                        icon.classList.toggle('bi-moon', !isDark);
+                        icon.classList.toggle('bi-sun', isDark);
+                    }
+                    var label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+                    btns[i].setAttribute('aria-label', label);
+                    btns[i].setAttribute('title', label);
+                }
+            }
+
+            document.addEventListener('DOMContentLoaded', function () {
+                var current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+                syncThemeIcons(current);
+            });
+
+            document.addEventListener('click', function (e) {
+                var btn = e.target.closest ? e.target.closest('.js-theme-toggle') : null;
+                if (!btn) return;
+                var current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+                var next = current === 'dark' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', next);
+                document.documentElement.setAttribute('data-bs-theme', next);
+                try {
+                    localStorage.setItem('hostelhub_theme', next);
+                } catch (err) {}
+                syncThemeIcons(next);
+            });
         })();
         window.HOSTELHUB_CONFIG = {
             baseUrl: <?= json_encode(BASE_URL) ?>,

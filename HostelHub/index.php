@@ -23,21 +23,21 @@ $roomSummaries = $roomSummaryStmt->fetchAll();
 include __DIR__ . '/includes/header.php';
 ?>
 
-<!-- Bold Charcoal Hero (No Building Image) -->
+<!-- Hero Section (Adapts to Light and Dark Themes) -->
 <section class="hero-charcoal py-5">
     <div class="container py-lg-5">
-        <div class="row">
-            <div class="col-lg-8">
-                <span class="badge rounded-pill px-3 py-2 mb-3 fw-semibold" style="background-color: #454545; color: #E58A35;">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <span class="badge hero-badge rounded-pill px-3 py-2 mb-3 fw-semibold">
                     College Hostel and Student Services
                 </span>
-                <h1 class="display-5 fw-bold text-white mb-3">
+                <h1 class="display-5 fw-bold mb-3">
                     HostelHub Management Portal
                 </h1>
-                <p class="hero-subtitle fs-5 mb-4">
+                <p class="hero-subtitle fs-5 mb-4 mx-auto">
                     Submit admission and hostel applications, track room allocations, pay fees with printable receipts, and manage leave requests in one centralized portal.
                 </p>
-                <div class="d-flex flex-wrap gap-2">
+                <div class="d-flex flex-wrap justify-content-center gap-2">
                     <?php if (isLoggedIn()): $u = currentUser(); ?>
                         <a href="<?= e(url($u['role'] . '/dashboard.php')) ?>" class="btn btn-accent px-4 py-2">
                             Open my dashboard
@@ -46,7 +46,7 @@ include __DIR__ . '/includes/header.php';
                         <a href="<?= e(url('register.php')) ?>" class="btn btn-accent px-4 py-2">
                             Create student account
                         </a>
-                        <a href="<?= e(url('login.php')) ?>" class="btn btn-hero-secondary px-4 py-2 fw-medium">
+                        <a href="<?= e(url('login.php')) ?>" class="btn btn-primary px-4 py-2 fw-medium">
                             Sign in
                         </a>
                     <?php endif; ?>

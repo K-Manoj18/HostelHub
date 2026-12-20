@@ -124,7 +124,7 @@ include __DIR__ . '/../includes/header.php';
                 </div>
 
                 <div class="col-12" id="courseFeeBox" style="display:none;">
-                    <div class="alert alert-info mb-0 d-flex justify-content-between align-items-center">
+                    <div class="alert alert-accent mb-0 d-flex justify-content-between align-items-center">
                         <span><i class="bi bi-info-circle me-2"></i>Applicable Annual Course Fee:</span>
                         <strong class="fs-5" id="courseFeePreview">₹0.00</strong>
                     </div>
