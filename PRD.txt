@@ -1,0 +1,349 @@
+# PRODUCT REQUIREMENTS DOCUMENT (PRD)
+
+## 1. Project Overview
+
+**Project Name:** HostelHub  
+**Project Title:** College Hostel and Student Services Management System  
+**Project Type:** Web-Based Application  
+**Domain:** Education and Hostel Management  
+**Target Users:** Students, Hostel Wardens and Administrators.
+
+### 1.1 Introduction
+
+HostelHub is a web-based application developed to simplify college hostel management and student services. It provides a centralized platform where students can submit admission and hostel applications, view room allocation details, manage fee payments, apply for leave, update their profiles and track application statuses.
+
+The system also allows hostel wardens and administrators to manage student records, hostel rooms, applications, payments and leave requests.
+
+### 1.2 Problem Statement
+
+Many colleges manage hostel applications, room allocation, student fees and leave requests through manual paperwork or separate systems. This can lead to delays, difficulty tracking applications, errors in fee calculations and confusion about room availability.
+
+HostelHub aims to solve these problems by providing a centralized online platform that automates important hostel and student service activities.
+
+## 2. Project Objectives
+
+- Develop a centralized college hostel management portal.
+- Provide online student registration and admission applications.
+- Allow students to apply for hostel accommodation.
+- Simplify hostel room allocation and availability management.
+- Provide simulated online fee payment functionality.
+- Allow students to submit and track leave applications.
+- Provide student profile viewing and updating.
+- Display admission, hostel, payment and leave application statuses.
+- Allow administrators to manage student and hostel information.
+- Maintain records securely using a MySQL database.
+
+## 3. Target Users and Roles
+
+### 3.1 Student
+
+Students can:
+- Register and log in to the portal.
+- Submit admission details.
+- Apply for hostel accommodation.
+- View available hostel room information.
+- View allocated room details after approval.
+- View total, paid and pending fees.
+- Make simulated fee payments.
+- View and generate payment receipts.
+- Submit leave applications.
+- View leave application status.
+- View and update selected profile information.
+- Track admission and hostel application statuses.
+- Submit room change requests.
+
+### 3.2 Hostel Warden
+
+The hostel warden can:
+- Log in to the warden dashboard.
+- View hostel applications.
+- Approve or reject hostel applications.
+- View room availability.
+- Allocate rooms to approved students.
+- Manage room details and occupancy.
+- View student hostel records.
+- Review and approve or reject leave applications.
+- Review room change requests.
+
+### 3.3 Administrator
+
+The administrator can:
+- View the overall system dashboard.
+- Manage student accounts.
+- View and manage admission applications.
+- Manage hostel applications.
+- Add, update and remove hostel room records.
+- Manage fee information and payment records.
+- View student profiles.
+- Manage warden and administrator accounts.
+- View application and request statuses.
+- Generate basic reports.
+
+## 4. Functional Requirements
+
+### FR-01: User Registration and Login
+
+The system must:
+- Provide student registration.
+- Provide login for students, wardens and administrators.
+- Validate login credentials.
+- Store passwords securely using password hashing.
+- Maintain authenticated sessions.
+- Redirect users according to their roles.
+- Provide a logout facility.
+
+### FR-02: Home Page and Student Dashboard
+
+The homepage must contain:
+- HostelHub name and logo.
+- Welcome section.
+- Navigation menu.
+- Information about hostel facilities.
+- Login and registration options.
+
+The student dashboard must display:
+- Student name.
+- Registration number.
+- Admission application status.
+- Hostel application status.
+- Allocated room details, if available.
+- Total fee.
+- Paid fee.
+- Pending fee.
+- Leave application status.
+- Recent payment information.
+
+Dashboard information must be retrieved dynamically from MySQL using PHP.
+
+### FR-03: Student Admission and Registration
+
+The admission form must contain all the following fields:
+
+1. Student Name
+2. Date of Birth
+3. Gender
+4. Email ID
+5. Mobile Number
+6. Address
+7. Qualifying Examination
+8. Percentage/CGPA
+9. Course Selection
+10. Preferred Mode of Study
+
+The system must:
+- Validate mandatory fields.
+- Validate email and mobile number.
+- Validate academic information.
+- Save admission details in MySQL.
+- Generate a unique admission application/reference number.
+- Display an admission application summary.
+- Allow administrators to view and update admission status.
+
+### FR-04: Hostel Application and Room Allocation
+
+The hostel application must allow students to:
+- Select preferred hostel accommodation.
+- Select room type, such as single, double or shared.
+- Enter required personal and hostel information.
+- Submit a hostel application.
+- Generate a unique hostel application reference number.
+- View application status.
+
+The warden or administrator must be able to:
+- View hostel applications.
+- Approve or reject applications.
+- View available rooms.
+- Allocate rooms to approved students.
+- Update room occupancy.
+- Prevent allocation beyond room capacity.
+
+The student must be able to view the allocated room number and room type.
+
+### FR-05: Fee Payment
+
+The fee payment module must:
+- Display course and hostel fee details.
+- Display total fee.
+- Display previously paid amount.
+- Display pending amount.
+- Accept a payment amount.
+- Provide payment method selection.
+- Calculate the remaining amount dynamically.
+- Validate the payment amount.
+- Save simulated payment records in MySQL.
+- Update the payment summary.
+- Generate a payment receipt.
+
+**Note:** Payments are simulated for academic demonstration. No real payment gateway or actual financial transaction is involved.
+
+### FR-06: Leave Application
+
+The leave application form must contain:
+- Student/Register Number.
+- Leave Type.
+- Start Date.
+- End Date.
+- Reason.
+
+The system must:
+- Validate mandatory fields.
+- Ensure the end date is not earlier than the start date.
+- Generate a unique leave reference number.
+- Store leave information in MySQL.
+- Allow the warden or administrator to review the request.
+- Display Pending, Approved or Rejected status.
+
+### FR-07: Student Profile
+
+The student profile must display:
+- Student name.
+- Registration number.
+- Date of birth.
+- Gender.
+- Email.
+- Mobile number.
+- Address.
+- Course details.
+- Academic information.
+- Hostel and allocated room details.
+
+The system must allow students to update selected personal and contact details. Changes must be validated and saved using PHP UPDATE operations.
+
+### FR-08: Application and Request Status
+
+Students must be able to view the following records:
+
+**Admission**
+- Application reference number.
+- Course details.
+- Submission date.
+- Admission status.
+
+**Hostel**
+- Hostel application reference number.
+- Preferred room type.
+- Allocated room details, if approved.
+- Application status.
+
+**Fee Payment**
+- Receipt number.
+- Payment amount.
+- Payment date.
+- Payment method.
+- Payment status.
+
+**Leave**
+- Leave reference number.
+- Leave type.
+- Start and end dates.
+- Reason.
+- Leave status.
+
+The information must be displayed in organized tables with clear status indicators.
+
+### FR-09: Room Management
+
+The warden or administrator must be able to:
+- Add hostel rooms.
+- Update room details.
+- View room capacity.
+- View occupied beds and available beds.
+- Manage room types.
+- Update room availability.
+- Remove rooms only when they have no active allocations.
+
+### FR-10: Room Change Requests
+
+Students must be able to:
+- Submit a room change request.
+- Provide the reason for requesting a change.
+- View the request reference number.
+- Track request status.
+
+The warden can approve or reject room change requests.
+
+### FR-11: Administrative Dashboard
+
+The administrator dashboard must display:
+- Total registered students.
+- Total hostel applications.
+- Approved and pending applications.
+- Total hostel rooms.
+- Available and occupied rooms.
+- Total fee collected through simulated payments.
+- Pending leave requests.
+
+The administrator must be able to manage the system records according to their role permissions.
+
+### FR-12: Notifications and Messages
+
+The system must:
+- Display success messages after successful submissions.
+- Display validation and database error messages.
+- Display confirmation messages before important operations.
+- Show application status updates.
+- Display payment receipt details after successful simulated payments.
+
+## 5. Non-Functional Requirements
+
+### 5.1 Performance
+- Pages should load efficiently.
+- Database queries should be optimized.
+- AJAX should be used for suitable dynamic operations.
+
+### 5.2 Usability
+- The interface should be simple and user-friendly.
+- Navigation should be consistent.
+- Forms should display clear validation messages.
+- Important information should be easy to locate.
+
+### 5.3 Security
+- Passwords must be hashed.
+- Database operations must use prepared statements.
+- User input must be validated on both client and server sides.
+- Users must only access authorized records.
+- Sessions must be managed securely.
+
+### 5.4 Reliability
+- Records should be stored consistently.
+- Room allocation must respect room capacity.
+- Payment calculations must be accurate.
+- Errors should be handled appropriately.
+
+### 5.5 Responsiveness
+The application must work on:
+- Desktop computers.
+- Laptops.
+- Tablets.
+- Mobile phones.
+
+## 6. Project Scope
+
+### 6.1 Included Features
+- Student registration and login.
+- Admission management.
+- Hostel applications.
+- Room allocation and management.
+- Simulated fee payments.
+- Payment receipts.
+- Leave applications.
+- Student profile management.
+- Application status tracking.
+- Room change requests.
+- Warden dashboard.
+- Administrator dashboard.
+- MySQL database operations.
+- Cloud deployment.
+
+### 6.2 Excluded Features
+- Real payment gateway integration.
+- Biometric attendance.
+- Mobile application development.
+- Smart door lock integration.
+- Automatic SMS gateway.
+- Online food ordering.
+- CCTV integration.
+
+## 7. Expected Outcome
+
+The expected outcome is a responsive, database-driven college hostel management portal. Students will be able to access essential hostel and academic services through a single platform, while wardens and administrators will be able to manage applications, rooms, payments and student requests efficiently.

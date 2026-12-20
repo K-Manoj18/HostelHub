@@ -1,0 +1,550 @@
+# TECHNICAL REQUIREMENTS DOCUMENT (TRD)
+
+## 1. Technical Overview
+
+HostelHub is a database-driven web application developed using HTML, CSS, JavaScript, jQuery, PHP and MySQL.
+
+The frontend provides the user interface. PHP handles server-side processing, authentication, validation and database operations. MySQL stores student, admission, hostel, payment and leave records.
+
+The application will use PDO for secure communication between PHP and MySQL.
+
+## 2. Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| HTML5 | Structure of web pages |
+| CSS3 | Styling and layouts |
+| Bootstrap 5 | Responsive user interface |
+| JavaScript | Client-side validation and calculations |
+| jQuery | Dynamic page interactions |
+| AJAX | Asynchronous data retrieval and updates |
+| PHP 8+ | Server-side processing |
+| MySQL | Database management |
+| PDO | PHP and MySQL connectivity |
+| XAMPP | Local development environment |
+| VS Code | Code editor |
+| phpMyAdmin | Database administration |
+
+## 3. System Architecture
+
+HostelHub follows a three-layer architecture.
+
+### 3.1 Presentation Layer
+
+Technologies:
+- HTML5
+- CSS3
+- Bootstrap 5
+- JavaScript
+- jQuery
+
+Responsibilities:
+- Display web pages and dashboards.
+- Provide registration and application forms.
+- Display room availability.
+- Display payment and application status.
+- Perform client-side validation.
+- Send AJAX requests where appropriate.
+
+### 3.2 Application Layer
+
+Technologies:
+- PHP 8+
+- PDO
+- PHP sessions
+
+Responsibilities:
+- Process registration and login.
+- Validate submitted data.
+- Handle admission and hostel applications.
+- Process simulated fee payments.
+- Handle leave applications.
+- Manage student profiles.
+- Perform room allocation checks.
+- Control user permissions.
+- Communicate with MySQL.
+
+### 3.3 Database Layer
+
+Technology:
+- MySQL
+
+Responsibilities:
+- Store user credentials and roles.
+- Store student admission and profile information.
+- Store hostel room and application details.
+- Store payment transactions.
+- Store leave and room change requests.
+
+### Architecture Flow
+
+Student / Warden / Admin → HTML, CSS and JavaScript Frontend → PHP Backend → PDO → MySQL Database → PHP Response → Frontend.
+
+## 4. Database Design
+
+**Database Name:** `hostelhub_db`
+
+The system will use eight main tables.
+
+### 4.1 Users
+
+Stores login credentials and user roles.
+
+| Field | Data Type | Description |
+|---|---|---|
+| user_id | INT, PK, AUTO_INCREMENT | Unique user ID |
+| name | VARCHAR(100) | User name |
+| email | VARCHAR(120), UNIQUE | Login email |
+| password | VARCHAR(255) | Hashed password |
+| role | ENUM('student','warden','admin') | User role |
+| created_at | TIMESTAMP | Account creation date |
+
+### 4.2 Admissions
+
+Stores student admission applications.
+
+| Field | Data Type | Description |
+|---|---|---|
+| admission_id | INT, PK, AUTO_INCREMENT | Admission ID |
+| user_id | INT, FK | Student user ID |
+| application_no | VARCHAR(30), UNIQUE | Application reference |
+| dob | DATE | Date of birth |
+| gender | VARCHAR(20) | Gender |
+| mobile | VARCHAR(15) | Mobile number |
+| address | TEXT | Address |
+| qualifying_exam | VARCHAR(100) | Qualifying examination |
+| percentage_cgpa | DECIMAL(5,2) | Academic score |
+| course | VARCHAR(100) | Selected course |
+| study_mode | VARCHAR(30) | Preferred study mode |
+| total_course_fee | DECIMAL(10,2) | Course fee |
+| status | ENUM('Pending','Approved','Rejected') | Admission status |
+| created_at | TIMESTAMP | Application date |
+
+### 4.3 StudentProfiles
+
+Stores student personal and academic details.
+
+| Field | Data Type | Description |
+|---|---|---|
+| profile_id | INT, PK, AUTO_INCREMENT | Profile ID |
+| user_id | INT, FK, UNIQUE | Student user ID |
+| register_no | VARCHAR(30), UNIQUE | Registration number |
+| full_name | VARCHAR(100) | Student name |
+| email | VARCHAR(120) | Email |
+| mobile | VARCHAR(15) | Mobile number |
+| address | TEXT | Address |
+| course | VARCHAR(100) | Course |
+| academic_details | TEXT | Academic information |
+| updated_at | TIMESTAMP | Last update |
+
+### 4.4 HostelRooms
+
+Stores hostel room information.
+
+| Field | Data Type | Description |
+|---|---|---|
+| room_id | INT, PK, AUTO_INCREMENT | Room ID |
+| room_number | VARCHAR(20), UNIQUE | Room number |
+| block_name | VARCHAR(50) | Hostel block |
+| room_type | VARCHAR(30) | Single / Double / Shared |
+| capacity | INT | Maximum occupants |
+| occupied_beds | INT | Current occupants |
+| hostel_fee | DECIMAL(10,2) | Hostel fee |
+| status | VARCHAR(20) | Available / Full / Maintenance |
+
+### 4.5 HostelApplications
+
+Stores student hostel applications and room allocation details.
+
+| Field | Data Type | Description |
+|---|---|---|
+| hostel_app_id | INT, PK, AUTO_INCREMENT | Hostel application ID |
+| user_id | INT, FK | Student user ID |
+| application_no | VARCHAR(30), UNIQUE | Hostel reference |
+| preferred_room_type | VARCHAR(30) | Preferred room type |
+| room_id | INT, FK, NULL | Allocated room ID |
+| application_date | DATE | Application date |
+| status | ENUM('Pending','Approved','Rejected') | Application status |
+| hostel_fee | DECIMAL(10,2) | Approved hostel fee |
+| created_at | TIMESTAMP | Record creation date |
+
+### 4.6 FeePayments
+
+Stores simulated fee payment transactions.
+
+| Field | Data Type | Description |
+|---|---|---|
+| payment_id | INT, PK, AUTO_INCREMENT | Payment ID |
+| user_id | INT, FK | Student user ID |
+| receipt_no | VARCHAR(30), UNIQUE | Receipt number |
+| fee_type | VARCHAR(30) | Course / Hostel |
+| amount | DECIMAL(10,2) | Payment amount |
+| payment_method | VARCHAR(30) | Selected payment method |
+| payment_date | TIMESTAMP | Payment date |
+| status | ENUM('Success','Failed') | Payment status |
+
+### 4.7 LeaveApplications
+
+Stores student leave requests.
+
+| Field | Data Type | Description |
+|---|---|---|
+| leave_id | INT, PK, AUTO_INCREMENT | Leave ID |
+| user_id | INT, FK | Student user ID |
+| leave_ref_no | VARCHAR(30), UNIQUE | Leave reference |
+| register_no | VARCHAR(30) | Registration number |
+| leave_type | VARCHAR(50) | Leave category |
+| start_date | DATE | Leave start date |
+| end_date | DATE | Leave end date |
+| reason | TEXT | Leave reason |
+| status | ENUM('Pending','Approved','Rejected') | Leave status |
+| created_at | TIMESTAMP | Submission date |
+
+### 4.8 RoomRequests
+
+Stores room change requests.
+
+| Field | Data Type | Description |
+|---|---|---|
+| request_id | INT, PK, AUTO_INCREMENT | Request ID |
+| user_id | INT, FK | Student user ID |
+| current_room_id | INT, FK | Current room |
+| requested_room_id | INT, FK, NULL | Requested room |
+| request_ref_no | VARCHAR(30), UNIQUE | Request reference |
+| reason | TEXT | Reason for change |
+| status | ENUM('Pending','Approved','Rejected') | Request status |
+| created_at | TIMESTAMP | Request date |
+
+**Database design note:** The database uses foreign keys to maintain relationships. The `occupied_beds` field must be updated consistently whenever an allocation is created or removed. Room capacity must be checked before allocation. The application should use database transactions for allocation changes.
+
+## 5. Database Relationships
+
+The main relationships are:
+
+1. Users → Admissions: One student account can have admission records.
+2. Users → StudentProfiles: One student account has one profile.
+3. Users → HostelApplications: One student can submit hostel applications.
+4. HostelRooms → HostelApplications: One room can be allocated to multiple students, subject to capacity.
+5. Users → FeePayments: One student can make multiple payments.
+6. Users → LeaveApplications: One student can submit multiple leave applications.
+7. Users → RoomRequests: One student can submit multiple room change requests.
+8. HostelRooms → RoomRequests: A room can be referenced as a current or requested room.
+
+## 6. Main Modules and Technical Implementation
+
+### 6.1 User Authentication
+
+- Create registration and login forms.
+- Validate user credentials.
+- Store passwords using PHP `password_hash()`.
+- Verify passwords using `password_verify()`.
+- Maintain sessions using PHP sessions.
+- Check roles before opening protected pages.
+- Provide logout functionality.
+
+### 6.2 Dashboard
+
+The dashboard will retrieve student details from MySQL using PHP SELECT queries.
+
+**Fee calculation:**
+
+Total payable fee = Course fee + Approved hostel fee.
+
+Paid fee = Sum of successful course and hostel payments.
+
+Pending fee = Total payable fee − Paid fee.
+
+The dashboard will also display admission status, hostel application status, allocated room information and leave application status.
+
+### 6.3 Admission Module
+
+- Create an HTML admission form.
+- Validate mandatory fields using JavaScript and jQuery.
+- Validate all submitted values again in PHP.
+- Save application details using PDO prepared INSERT statements.
+- Generate a unique application number.
+- Retrieve the saved application summary using SELECT.
+- Allow authorized administrators to update application status using UPDATE.
+
+### 6.4 Hostel Application and Room Allocation
+
+- Display available room types and room details.
+- Retrieve room availability from MySQL.
+- Submit hostel applications.
+- Generate unique hostel application reference numbers.
+- Allow the warden to review applications.
+- Check room capacity before allocation.
+- Update room allocation details and occupancy.
+- Prevent allocation when a room has no available capacity.
+- Display allocated room details on the student dashboard.
+
+Room allocation must be validated on the server. A transaction should be used when updating an application and room occupancy so that both changes succeed or fail together.
+
+### 6.5 Fee Payment Module
+
+- Retrieve course and hostel fee details.
+- Calculate total payable amount.
+- Retrieve successful payment records.
+- Calculate pending fees dynamically.
+- Accept a payment amount and payment method.
+- Reject invalid or excessive payment amounts.
+- Save simulated transactions using INSERT.
+- Update the payment summary.
+- Generate a unique receipt number.
+- Display or print the payment receipt.
+
+Only successful simulated payments should be counted in the paid-fee calculation.
+
+### 6.6 Leave Application Module
+
+- Display the leave application form.
+- Validate mandatory fields using JavaScript.
+- Check that the end date is not earlier than the start date.
+- Repeat validation in PHP.
+- Generate a unique leave reference number.
+- Store leave information using INSERT.
+- Allow the warden to update request status.
+- Display leave history using SELECT.
+
+### 6.7 Student Profile Module
+
+- Retrieve student details using SELECT.
+- Display personal and academic information.
+- Allow selected details to be edited.
+- Validate updated information.
+- Save changes using PDO UPDATE statements.
+- Restrict students to updating their own profiles.
+
+### 6.8 Application Status Module
+
+- Retrieve admission application details.
+- Retrieve hostel application details.
+- Retrieve fee payment history.
+- Retrieve leave application details.
+- Display room change request history.
+- Show statuses using clear visual indicators.
+- Display application and receipt reference numbers.
+
+### 6.9 Room Management Module
+
+- Add rooms using INSERT.
+- Display room records using SELECT.
+- Update room details using UPDATE.
+- Remove eligible room records using DELETE.
+- Display room capacity and occupancy.
+- Prevent deletion of rooms with active allocations.
+- Mark rooms under maintenance as unavailable.
+
+### 6.10 Room Change Request Module
+
+- Allow students to select a requested room.
+- Collect a reason for the change.
+- Generate a request reference number.
+- Save the request using INSERT.
+- Allow the warden to approve or reject the request.
+- Check room availability again before approving.
+- Update room allocations and occupancy consistently.
+
+### 6.11 Admin and Warden Dashboards
+
+**Administrator dashboard:**
+- Total students.
+- Total hostel applications.
+- Total rooms.
+- Available and occupied rooms.
+- Total successful simulated payments.
+- Pending admission and leave applications.
+
+**Warden dashboard:**
+- Pending hostel applications.
+- Available rooms.
+- Current room occupancy.
+- Pending leave requests.
+- Pending room change requests.
+
+## 7. JavaScript, jQuery and AJAX Requirements
+
+### 7.1 JavaScript
+
+JavaScript will be used for:
+- Required field validation.
+- Email format validation.
+- Mobile number validation.
+- Academic percentage/CGPA validation.
+- Payment amount validation.
+- Dynamic fee calculations.
+- Leave date validation.
+- Basic form validation before submission.
+
+### 7.2 jQuery
+
+jQuery will be used for:
+- Show and hide form sections.
+- Navigation interactions.
+- Tabs and dropdown interactions.
+- Confirmation messages.
+- Dynamic content updates.
+- AJAX request handling.
+
+### 7.3 AJAX
+
+AJAX will be used for:
+- Retrieving available hostel rooms.
+- Checking room availability.
+- Retrieving room information.
+- Updating selected dashboard information.
+- Submitting suitable forms without a full-page reload.
+
+Client-side checks are for convenience only. PHP must perform the final validation before any database changes.
+
+## 8. CRUD Operations
+
+The application must support the following database operations:
+
+| Operation | SQL command | Example |
+|---|---|---|
+| Create | INSERT | Save admission application |
+| Read | SELECT | Display student dashboard |
+| Update | UPDATE | Update profile or application status |
+| Delete | DELETE | Remove eligible room records |
+
+All database operations must use PDO prepared statements.
+
+## 9. Security Requirements
+
+- Store passwords using `password_hash()`.
+- Verify passwords using `password_verify()`.
+- Use PDO prepared statements.
+- Validate data on both frontend and backend.
+- Escape displayed user data using `htmlspecialchars()`.
+- Use PHP sessions for authentication.
+- Enforce student, warden and admin permissions.
+- Check ownership before accessing student records.
+- Use CSRF tokens for important form submissions.
+- Prevent unauthorized room allocation and status changes.
+- Keep database credentials outside publicly accessible files.
+- Use HTTPS when deployed.
+
+## 10. Project Folder Structure
+
+```text
+HostelHub/
+│
+├── index.php
+├── login.php
+├── register.php
+├── logout.php
+│
+├── config/
+│   └── database.php
+│
+├── student/
+│   ├── dashboard.php
+│   ├── admission.php
+│   ├── hostel-application.php
+│   ├── rooms.php
+│   ├── fee-payment.php
+│   ├── receipt.php
+│   ├── leave-application.php
+│   ├── profile.php
+│   ├── application-status.php
+│   └── room-request.php
+│
+├── warden/
+│   ├── dashboard.php
+│   ├── hostel-applications.php
+│   ├── room-allocation.php
+│   ├── leave-requests.php
+│   └── room-requests.php
+│
+├── admin/
+│   ├── dashboard.php
+│   ├── students.php
+│   ├── admissions.php
+│   ├── rooms.php
+│   ├── payments.php
+│   ├── faculty-users.php
+│   └── reports.php
+│
+├── actions/
+│   ├── login.php
+│   ├── register.php
+│   ├── admission-save.php
+│   ├── hostel-application-save.php
+│   ├── room-allocation.php
+│   ├── payment-save.php
+│   ├── leave-save.php
+│   ├── profile-update.php
+│   └── room-request-save.php
+│
+├── includes/
+│   ├── header.php
+│   ├── footer.php
+│   ├── sidebar.php
+│   ├── auth.php
+│   └── functions.php
+│
+├── assets/
+│   ├── css/
+│   │   └── style.css
+│   ├── js/
+│   │   └── script.js
+│   └── images/
+│
+└── database/
+    └── hostelhub.sql
+```
+
+## 11. Testing Requirements
+
+| Test Case | Expected Result |
+|---|---|
+| Student registration | Student account is created |
+| Invalid login | Error message is displayed |
+| Student login | Student dashboard opens |
+| Admission submission | Application is stored |
+| Invalid email | Validation error appears |
+| Hostel application | Hostel request is stored |
+| Room allocation | Available room is allocated |
+| Full room allocation | Allocation is rejected |
+| Fee payment | Simulated payment is stored |
+| Excess payment | Payment is rejected |
+| Payment receipt | Unique receipt is generated |
+| Leave application | Leave request is stored |
+| Invalid leave dates | Validation error appears |
+| Profile update | Updated information is saved |
+| Room change request | Request is stored |
+| Warden approval | Application status is updated |
+| Unauthorized access | Access is denied |
+| Mobile screen | Pages display responsively |
+
+## 12. Deployment Requirements
+
+### 12.1 Local Deployment
+
+1. Install XAMPP.
+2. Start Apache and MySQL.
+3. Copy the HostelHub project folder into the `htdocs` directory.
+4. Open phpMyAdmin.
+5. Create the `hostelhub_db` database.
+6. Import `hostelhub.sql`.
+7. Configure the database connection in `config/database.php`.
+8. Open the application using `http://localhost/HostelHub/`.
+9. Test all modules.
+
+### 12.2 Cloud Deployment
+
+1. Select a hosting service that supports PHP and MySQL.
+2. Upload the application files.
+3. Create a MySQL database.
+4. Import the SQL database file.
+5. Update database credentials securely.
+6. Configure the domain and HTTPS.
+7. Test login, forms, database operations and role permissions.
+8. Verify all modules after deployment.
+
+## 13. Expected Technical Outcome
+
+The final HostelHub application will be a responsive PHP–MySQL web application supporting student admission, hostel applications, room allocation, simulated fee payments, leave applications, profile management and application tracking.
+
+The system will provide separate student, warden and administrator dashboards, with secure database operations and dynamic frontend interactions.
