@@ -35,6 +35,31 @@
     };
 
     $(function () {
+        // 0. Light / Dark Theme Toggle
+        function syncThemeButtons(theme) {
+            const isDark = theme === 'dark';
+            $('.js-theme-toggle').each(function () {
+                const $btn = $(this);
+                $btn.find('i').toggleClass('bi-moon', !isDark).toggleClass('bi-sun', isDark);
+                const label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+                $btn.attr('aria-label', label).attr('title', label);
+            });
+        }
+
+        const initialTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        syncThemeButtons(initialTheme);
+
+        $(document).on('click', '.js-theme-toggle', function () {
+            const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+            const next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            document.documentElement.setAttribute('data-bs-theme', next);
+            try {
+                localStorage.setItem('hostelhub_theme', next);
+            } catch (e) {}
+            syncThemeButtons(next);
+        });
+
         // 1. Mobile Sidebar Toggle
         $('#sidebarToggle').on('click', function () {
             $('#appSidebar, #sidebarBackdrop').addClass('show');

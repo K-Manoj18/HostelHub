@@ -308,6 +308,140 @@ a:hover {
   }
 }
 
+/* Dark Theme (Charcoal + Orange) */
+[data-theme="dark"] {
+  --hh-canvas: #1c1c1c;
+  --hh-surface: #292929;
+  --hh-border: #454545;
+  --hh-muted: #b8b8b2;
+}
+
+[data-theme="dark"] body {
+  background-color: #1c1c1c;
+  color: #f4f4f0;
+}
+
+[data-theme="dark"] .public-navbar,
+[data-theme="dark"] .app-topbar,
+[data-theme="dark"] .card,
+[data-theme="dark"] .card-header,
+[data-theme="dark"] .bg-white,
+[data-theme="dark"] .receipt-box {
+  background-color: #292929 !important;
+  color: #f4f4f0 !important;
+  border-color: #454545 !important;
+}
+
+[data-theme="dark"] .bg-light,
+[data-theme="dark"] .list-group-item {
+  background-color: #323232 !important;
+  color: #f4f4f0 !important;
+  border-color: #454545 !important;
+}
+
+[data-theme="dark"] .text-dark,
+[data-theme="dark"] .navbar-brand,
+[data-theme="dark"] h1, [data-theme="dark"] h2, [data-theme="dark"] h3,
+[data-theme="dark"] h4, [data-theme="dark"] h5, [data-theme="dark"] h6 {
+  color: #f4f4f0 !important;
+}
+
+[data-theme="dark"] .text-muted,
+[data-theme="dark"] .editorial-lead,
+[data-theme="dark"] .public-navbar .nav-link {
+  color: #b8b8b2 !important;
+}
+
+[data-theme="dark"] .public-navbar .nav-link:hover {
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .table {
+  --bs-table-bg: #292929;
+  --bs-table-color: #f4f4f0;
+  --bs-table-border-color: #454545;
+  --bs-table-hover-bg: #343434;
+  --bs-table-hover-color: #ffffff;
+}
+
+[data-theme="dark"] .table thead th,
+[data-theme="dark"] .ledger-table th {
+  background-color: #333333 !important;
+  color: #d6d6d0 !important;
+  border-color: #454545 !important;
+}
+
+[data-theme="dark"] .border,
+[data-theme="dark"] .border-top,
+[data-theme="dark"] .border-bottom {
+  border-color: #454545 !important;
+}
+
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select {
+  background-color: #333333;
+  border-color: #525252;
+  color: #f4f4f0;
+}
+
+[data-theme="dark"] .form-control::placeholder {
+  color: #9e9e98;
+}
+
+[data-theme="dark"] .btn-primary {
+  background-color: #454545;
+  border-color: #5c5c5c;
+  color: #ffffff;
+}
+[data-theme="dark"] .btn-primary:hover,
+[data-theme="dark"] .btn-primary:focus {
+  background-color: #575757;
+  border-color: #6e6e6e;
+}
+
+[data-theme="dark"] .btn-outline-primary {
+  background-color: #292929;
+  border-color: #525252;
+  color: #f4f4f0;
+}
+[data-theme="dark"] .btn-outline-primary:hover,
+[data-theme="dark"] .btn-outline-primary:focus {
+  background-color: #454545;
+  border-color: #e58a35;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .btn-light {
+  background-color: #3a3a3a;
+  border-color: #525252;
+  color: #f4f4f0;
+}
+
+[data-theme="dark"] .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+[data-theme="dark"] .app-sidebar {
+  background-color: #1f1f1f;
+  border-right-color: #3d3d3d;
+}
+
+[data-theme="dark"] a {
+  color: #e58a35;
+}
+[data-theme="dark"] a:hover {
+  color: #f2a45a;
+}
+
+[data-theme="dark"] .btn-primary,
+[data-theme="dark"] a.btn-primary {
+  color: #ffffff;
+}
+[data-theme="dark"] .btn-accent,
+[data-theme="dark"] a.btn-accent {
+  color: #292929;
+}
+
 /* Print */
 @media print {
   .no-print {

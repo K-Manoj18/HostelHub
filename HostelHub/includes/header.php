@@ -23,6 +23,15 @@ $csrfToken = getCsrfToken();
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="<?= e(url('assets/css/style.css')) ?>?v=<?= @filemtime(__DIR__ . '/../assets/css/style.css') ?: '2' ?>" rel="stylesheet">
     <script>
+        (function () {
+            var saved = 'light';
+            try {
+                saved = localStorage.getItem('hostelhub_theme') || 'light';
+            } catch (e) {}
+            if (saved !== 'dark' && saved !== 'light') saved = 'light';
+            document.documentElement.setAttribute('data-theme', saved);
+            document.documentElement.setAttribute('data-bs-theme', saved);
+        })();
         window.HOSTELHUB_CONFIG = {
             baseUrl: <?= json_encode(BASE_URL) ?>,
             csrfToken: <?= json_encode($csrfToken) ?>
@@ -48,6 +57,9 @@ $csrfToken = getCsrfToken();
                 <li class="nav-item"><a class="nav-link" href="<?= e(url('index.php')) ?>#workflow">How It Works</a></li>
             </ul>
             <div class="d-flex align-items-center gap-2">
+                <button type="button" class="btn btn-outline-primary btn-sm px-2 js-theme-toggle" aria-label="Switch to dark theme" title="Switch theme">
+                    <i class="bi bi-moon"></i>
+                </button>
                 <?php if ($user): ?>
                     <a href="<?= e(url($user['role'] . '/dashboard.php')) ?>" class="btn btn-primary btn-sm px-3">
                         <i class="bi bi-speedometer2 me-1"></i> Go to Dashboard
@@ -77,7 +89,10 @@ $csrfToken = getCsrfToken();
             </div>
             <?php if ($user): ?>
             <div class="d-flex align-items-center gap-3">
-                <div class="text-end d-none sm-block d-sm-block">
+                <button type="button" class="btn btn-outline-primary btn-sm px-2 js-theme-toggle" aria-label="Switch to dark theme" title="Switch theme">
+                    <i class="bi bi-moon"></i>
+                </button>
+                <div class="text-end d-none d-sm-block">
                     <div class="fw-semibold small text-dark"><?= e($user['name']) ?></div>
                     <span class="badge rounded-pill text-uppercase role-pill role-<?= e($user['role']) ?>"><?= e($user['role']) ?></span>
                 </div>
